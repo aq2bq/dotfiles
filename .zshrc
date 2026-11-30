@@ -18,14 +18,22 @@ BREW_PREFIX="/opt/homebrew"
 [[ -d "$BREW_PREFIX" ]] || BREW_PREFIX="/usr/local"
 
 # SDK paths
-export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
+if [[ $OSTYPE == darwin* ]]; then
+  export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
+else
+  export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
+fi
 export ANDROID_AVD_HOME="$HOME/.android/avd"
 
 export XDG_CONFIG_HOME="$HOME/.config"
 
 # Language paths
 export GOPATH="${GOPATH:-$HOME/go}"
-export PNPM_HOME="$HOME/Library/pnpm"
+if [[ $OSTYPE == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+fi
 export BUN_INSTALL="$HOME/.bun"
 
 path_prepend "$HOME/.local/bin"
@@ -157,19 +165,23 @@ for f in ~/.config/zsh/*.zsh(N); do source $f; done
 # --------------------------
 # 40-aliases
 # --------------------------
-alias emacs="/Applications/Emacs.app/Contents/MacOS/Emacs"
 alias be='bundle exec'
 alias diff='delta'
-alias flushdns='dscacheutil -flushcache'
 alias hd='hexdump -C'
 alias l='less'
 alias ls='lsd'
 alias csv='csview'
-alias chrome="/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome"
 alias gore='gore -autoimport'
-alias t='open -a Typora'
 alias tf='terraform'
 alias glob='print -rl --'
+
+# Mac 専用
+if [[ $OSTYPE == darwin* ]]; then
+  [[ -x /Applications/Emacs.app/Contents/MacOS/Emacs ]] && alias emacs="/Applications/Emacs.app/Contents/MacOS/Emacs"
+  alias chrome="/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome"
+  alias flushdns='dscacheutil -flushcache'
+  alias t='open -a Typora'
+fi
 
 function lgtm() {
   random_choice >/dev/null || return 1
