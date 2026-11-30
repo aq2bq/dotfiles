@@ -150,6 +150,8 @@ function on_enter_preexec() {
   unset _on_enter_key
 }
 
+for f in ~/.config/zsh/*.zsh(N); do source $f; done
+
 
 # --------------------------
 # 40-aliases
