@@ -14,6 +14,7 @@ path_prepend() {
 
 # Homebrew prefix
 BREW_PREFIX="/opt/homebrew"
+[[ -d "$BREW_PREFIX" ]] || BREW_PREFIX="/home/linuxbrew/.linuxbrew"
 [[ -d "$BREW_PREFIX" ]] || BREW_PREFIX="/usr/local"
 
 # SDK paths
