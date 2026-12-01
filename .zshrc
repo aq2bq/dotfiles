@@ -183,6 +183,13 @@ if [[ $OSTYPE == darwin* ]]; then
   alias t='open -a Typora'
 fi
 
+# Mac 以外: pbcopy の代わりに、OSC 52 で手元の端末のクリップボードへ送る
+if [[ $OSTYPE != darwin* ]]; then
+  pbcopy() {
+    printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')" > /dev/tty
+  }
+fi
+
 function lgtm() {
   random_choice >/dev/null || return 1
   figlet -f "$REPLY" LGTM
